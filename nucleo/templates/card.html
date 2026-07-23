@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tarjeta de Cumpleaños</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static '/card.css' %}" rel="stylesheet">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    
+    <canvas id="fw-canvas" class="pointer-events-none"></canvas>
+
+    <div class="card-scene">
+        <div class="card-3d" id="birthday-card">
+            
+            <div class="card-face card-front d-flex flex-column align-items-center justify-content-center text-center">
+                <div class="glow-effect"></div>
+                <h2 class="front-title text-white fw-bold mb-3">¡Feliz 18 🎉!</h2>
+                <div class="pulse-icon display-1">🎁</div>
+                <p class="text-white mt-4 fw-light blink-text">Toca para abrir</p>
+            </div>
+            
+            <div class="card-face card-inside d-flex flex-column align-items-center justify-content-start p-4 text-center">
+                
+                <div class="cake-container mb-3 mt-2">
+                    <div class="cake">
+                        <div class="candle">
+                            <div class="flame"></div>
+                            <div class="glow"></div>
+                        </div>
+                        <div class="tier tier-top"><div class="cream"></div><div class="decorations"></div></div>
+                        <div class="tier tier-middle"><div class="cream"></div><div class="decorations"></div></div>
+                        <div class="tier tier-bottom"><div class="cream"></div><div class="decorations"></div></div>
+                    </div>
+                </div>
+
+                <div class="message-container flex-grow-1 d-flex flex-column justify-content-center w-100 mb-3">
+                    <p id="typewriter-text" class="text-start text-white text-shadow-sm fs-6 lh-sm m-0"></p>
+                </div>
+
+                <button id="celebrate-btn" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold text-dark shadow-lg d-none mt-auto">
+                    ¿SORPRESA?
+                </button>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static '/card.js' %}"></script>
+</body>
+</html>
